@@ -1,9 +1,9 @@
 \mainpage Welcome to Tourmaline
 
-Tourmaline Engine is a C++23 game engine. It is a pet project of [cat@thenight.club](https://git.thenight.club/cat). This project does not use generative AI or LLMs.
+Tourmaline is a C++23 game engine. It is a pet project of [cat@thenight.club](https://git.thenight.club/cat). This project does not use generative AI or LLMs.
 
-- [Source Code (main/gitea)](https://git.thenight.club/cat/Tourmaline-Engine/).
-- [Source Code (github mirror)](https://github.com/dora-meowmeow/Tourmaline-Engine/).
+- [Source Code (main/gitea)](https://git.thenight.club/cat/Tourmaline/).
+- [Source Code (github mirror)](https://github.com/dora-meowmeow/Tourmaline/).
 - [The Documentation](https://docs.tourmalineengine.dev/).
 - [Examples and Tutorials](\ref examples).
 - [Project Status](\ref status).
@@ -24,4 +24,4 @@ Tourmaline Engine is a C++23 game engine. It is a pet project of [cat@thenight.c
 
 # License
 
-Tourmaline Engine's source code is subject to the terms of the Mozilla Public License, v. 2.0. <http://mozilla.org/MPL/2.0/>.
+Tourmaline's source code is subject to the terms of the Mozilla Public License, v. 2.0. <http://mozilla.org/MPL/2.0/>.

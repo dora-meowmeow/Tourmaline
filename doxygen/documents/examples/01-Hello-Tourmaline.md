@@ -23,14 +23,14 @@ You must install the following software on your computer.
 
 - doxygen
 
-## 2. Preparing Tourmaline Engine for Compiling
+## 2. Preparing Tourmaline for Compiling
 
 Run the following commands:
 
 ```bash
-git clone https://git.thenight.club/cat/TourmalineEngine
-mkdir TourmalineEngine/build
-cd TourmalineEngine/build
+git clone https://git.thenight.club/cat/Tourmaline
+mkdir Tourmaline/build
+cd Tourmaline/build
 cmake ..
 ```
 
@@ -38,7 +38,7 @@ This will prepare the project to be built. If you get any errors, please fix the
 
 \note If you want the files to be installed somewhere else, you should specify it by setting `CMAKE_INSTALL_PREFIX` at the cmake step. Example: `cmake -DCMAKE_INSTALL_PREFIX=/opt/ ..` .
 
-## 3. Compiling and Installing Tourmaline Engine
+## 3. Compiling and Installing Tourmaline
 
 Run `make` if you just want to compile Tourmaline. If you want to compile and install, please run `sudo make install`.
 
@@ -62,6 +62,6 @@ g++ main.cpp `pkg-config Tourmaline --cflags --libs` -o program
 
 ## 5. You are ready
 
-That's it! You can now start using Tourmaline Engine. We highly suggest customising any part of the engine to your needs.
+That's it! You can now start using Tourmaline. We highly suggest customising any part of Tourmaline to your needs.
 
-You can continue learning more about Tourmaline Engine at \ref examples.
+You can continue learning more about Tourmaline at \ref examples.

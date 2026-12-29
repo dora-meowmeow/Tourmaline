@@ -1,6 +1,6 @@
 \page examples Examples
 
-Here are some examples to get you accustomed to the basics of Tourmaline Engine.
+Here are some examples to get you accustomed to the basics of Tourmaline.
 
 - @subpage 01-Hello-Tourmaline (Last Updated: 2026-12-18)
 - @subpage 02-Logging (Last Updated: 2026-09-24)

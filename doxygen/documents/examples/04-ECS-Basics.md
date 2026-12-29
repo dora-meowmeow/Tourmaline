@@ -482,4 +482,4 @@ This example only focuses on the Entity and Component aspects of the ECS system.
 
 You can also get this entire example as a source file here: \subpage ECS-Basics-Example.
 
-You can continue learning more about Tourmaline Engine at \ref examples.
+You can continue learning more about Tourmaline at \ref examples.

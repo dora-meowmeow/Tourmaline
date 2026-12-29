@@ -30,7 +30,7 @@ namespace Tourmaline::Systems {
 /**
  * @brief A static class that simplifies importing assets.
  *
- * Assets used in Tourmaline Engine are stored in Magnum Graphics' own classes
+ * Assets used in Tourmaline are stored in Magnum Graphics' own classes
  * (Specifically Magnum::GL namespace). This is due to the backend rendering
  * being mostly done by Magnum Graphics.
  *
@@ -117,8 +117,8 @@ public:
    *
    * @param path Path to the asset. See @ref supportedFileTypes to learn
    * which file-types are supported.
-   * @param index Some 3D file-types support multiple meshes in the same file. You
-   * can select which object you want by setting this value.
+   * @param index Some 3D file-types support multiple meshes in the same file.
+   * You can select which object you want by setting this value.
    *
    * @return The 3D Object's mesh as a GL::Mesh.
    *
@@ -136,8 +136,8 @@ public:
    *
    * @param path Path to the asset. See @ref supportedFileTypes to learn
    * which file-types are supported.
-   * @param name Some 3D file-types support multiple meshes in the same file. You
-   * can select which object you want by setting this value.
+   * @param name Some 3D file-types support multiple meshes in the same file.
+   * You can select which object you want by setting this value.
    *
    * @return The 3D Object's mesh as a GL::Mesh.
    *

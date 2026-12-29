@@ -117,4 +117,4 @@ Output:
 
 That's all you need to know to use \ref Tourmaline::Systems::Random !
 
-You can continue learning more about Tourmaline Engine at \ref examples.
+You can continue learning more about Tourmaline at \ref examples.

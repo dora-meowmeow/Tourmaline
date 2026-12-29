@@ -6,4 +6,4 @@ Some pages containing info about Tourmaline:
 - \subpage cmake
 - \subpage faq
 - \subpage status
-- [Where can I get the .tag file?](https://git.thenight.club/cat/TourmalineEngine/raw/branch/main/doxygen/Tourmaline.tag)
+- [Where can I get the .tag file?](https://git.thenight.club/cat/Tourmaline/raw/branch/main/doxygen/Tourmaline.tag)

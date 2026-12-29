@@ -2,9 +2,9 @@
 
 # How does Tourmaline import assets?
 
-Tourmaline Engine heavily relies on [Magnum Graphics' importer plugins](https://github.com/mosra/magnum-plugins) under the hood. This is by design, as Magnum Graphics is the graphics backend for Tourmaline Engine. It is heavily suggested that you [familiarise yourself with how Magnum Graphics and its importers work!](https://doc.magnum.graphics/magnum/) You can check out Tourmaline::Systems::Importer to learn more about how to import assets.
+Tourmaline heavily relies on [Magnum Graphics' importer plugins](https://github.com/mosra/magnum-plugins) under the hood. This is by design, as Magnum Graphics is the graphics backend for Tourmaline. It is heavily suggested that you [familiarise yourself with how Magnum Graphics and its importers work!](https://doc.magnum.graphics/magnum/) You can check out Tourmaline::Systems::Importer to learn more about how to import assets.
 
-Currently the following importers are compiled when Tourmaline Engine compiles Magnum Graphics as a dependency (This list is not final and may grow/shrink/change over time):
+Currently the following importers are compiled when Tourmaline compiles Magnum Graphics as a dependency (This list is not final and may grow/shrink/change over time):
 
 ## Images/Textures
 
@@ -28,4 +28,4 @@ Currently the following importers are compiled when Tourmaline Engine compiles M
 - [GltfImporter](https://doc.magnum.graphics/magnum/classMagnum_1_1Trade_1_1GltfImporter.html) supports:
   - `.gltf/glb`
 
-@note Tourmaline Engine also compiles AnyImageImporter and AnySceneImporter for ease of use.
+@note Tourmali compiles AnyImageImporter and AnySceneImporter for ease of use.
