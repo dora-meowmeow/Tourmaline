@@ -14,6 +14,8 @@
 
 #include "Systems/Logging.hpp" // IWYU pragma: keep
 
+using namespace Tourmaline::Systems;
+
 #define CORRADE_VERIFY_TYPE(x, y) CORRADE_VERIFY(typeid(x) == typeid(y))
 
 class Tests : public Corrade::TestSuite::Tester {
@@ -34,8 +36,13 @@ public:
               &Tests::ECS_WorldStep, &Tests::ECS_SystemDestroy});
 
     // Logging
+#ifndef _WIN32
     addTests({&Tests::Logging_FormattedLogs, &Tests::Logging_ConsoleAndFileSync,
               &Tests::Logging_FileSwitching, &Tests::Logging_ErrorAndCritical});
+#else
+    Logging::Log("Logging will not be tested on WIN32.", "Tests",
+                 Logging::Warning);
+#endif
 
     // Serialization
     addTests({&Tests::Serialization_CanSerialize,

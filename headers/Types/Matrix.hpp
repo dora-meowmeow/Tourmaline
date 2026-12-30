@@ -17,6 +17,7 @@
 #include "Magnum/Math/Quaternion.h"
 #include "Magnum/Math/Vector3.h"
 
+#include "../WindowsExporter.hpp"
 #include "Units.hpp"
 #include <cstdint>
 
@@ -33,7 +34,7 @@ namespace Tourmaline::Type {
  * @see [What is a transformation
  * matrix?](https://www.geeksforgeeks.org/maths/transformation-matrix/)
  */
-class Matrix : public Magnum::Math::Matrix4<float> {
+class TOURMALINE_EXPORT Matrix : public Magnum::Math::Matrix4<float> {
 public:
   /**
    * @brief Rows on the matrix. This value is equal to 4.

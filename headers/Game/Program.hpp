@@ -10,6 +10,7 @@
 #define GUARD_TOURMALINE_GAME_H
 
 #include "../Containers/Hashmap.hpp"
+#include "../WindowsExporter.hpp"
 #include "Input.hpp"
 
 #include "Corrade/Containers/String.h"
@@ -32,7 +33,7 @@ using namespace Magnum::Math::Literals;
  * Inherit this class publicly, it will come with most things pre-set.
  * You will just need to override any virtual functions you need.
  */
-class Program : private Magnum::Platform::Application {
+class TOURMALINE_EXPORT Program : private Magnum::Platform::Application {
 public:
   /// @brief Program configuration.
   struct Config {

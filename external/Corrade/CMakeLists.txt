@@ -13,4 +13,6 @@ if(NOT CMAKE_CROSSCOMPILING)
   set(CORRADE_WITH_RC ON)
 endif()
 
+set(CORRADE_UTILITY_USE_ANSI_COLORS ON)
+
 FetchContent_MakeAvailable(Corrade)

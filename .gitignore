@@ -172,3 +172,6 @@ build*/
 
 # doxygen
 docs/
+
+# Fucking microslop
+.vs/

@@ -10,6 +10,7 @@
 #include "Corrade/TestSuite/Tester.h"
 
 #include "Containers/Hashlist.hpp"
+#include "Systems/Logging.hpp"
 #include "Tests.hpp"
 
 #include <array>
@@ -53,7 +54,8 @@ std::array<Containers::String, randomDataCount> randomData{
 
 void Tests::Hashlist_Insert() {
   bool firstTime = true;
-  Helper_SwitchSTDOUT(true);
+  Logging::Log("Following errors from Hashmap are expected!");
+
   for (const Containers::String &str : randomData) {
     if (str == "Magnum Graphics is awesome!") {
       // No error
@@ -66,7 +68,6 @@ void Tests::Hashlist_Insert() {
       // Should throw!!
       try {
         hashlist.Insert(str);
-        Helper_SwitchSTDOUT(false);
         CORRADE_FAIL_IF(true, "Duplicate entry did not throw!");
         return;
       } catch (...) {
@@ -76,7 +77,6 @@ void Tests::Hashlist_Insert() {
     }
     hashlist.Insert(str);
   }
-  Helper_SwitchSTDOUT(false);
   CORRADE_COMPARE(hashlist.Count(), uniqueCount);
 }
 

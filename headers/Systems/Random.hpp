@@ -10,6 +10,8 @@
 #ifndef GUARD_TOURMALINE_RANDOM_H
 #define GUARD_TOURMALINE_RANDOM_H
 #include "../Types/UUID.hpp"
+#include "../WindowsExporter.hpp"
+
 #include "TourmalineExternal/random/xoshiro.h"
 
 #include <cstdint>
@@ -23,7 +25,7 @@ namespace Tourmaline::Systems {
  * @brief Static random generation class. The random generation uses xoshiro.h.
  * @see https://github.com/david-cortes/xoshiro_cpp/blob/master/xoshiro.h
  */
-class Random {
+class TOURMALINE_EXPORT Random {
 public:
   /**
    * @brief Generates a random value.

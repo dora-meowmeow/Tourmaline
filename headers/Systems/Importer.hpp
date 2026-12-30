@@ -19,6 +19,9 @@
 #include "Magnum/GL/Texture.h"
 #include "Magnum/Trade/AbstractImporter.h"
 #include "Magnum/Trade/ImageData.h"
+
+#include "../WindowsExporter.hpp"
+
 #include <vector>
 
 /**
@@ -40,7 +43,7 @@ namespace Tourmaline::Systems {
  * @see [Magnum Graphics' Magnum::GL namespace
  * documentation](https://doc.magnum.graphics/magnum/namespaceMagnum_1_1GL.html)
  */
-class Importer {
+class TOURMALINE_EXPORT Importer {
 public:
   /**
    * @brief Info about the mesh, and the mesh data itself.
@@ -172,7 +175,9 @@ private:
   static Corrade::PluginManager::Manager<Magnum::Trade::AbstractImporter>
       pluginManager;
   static Corrade::Containers::Pointer<Magnum::Trade::AbstractImporter>
-      imageImporter, sceneImporter;
+      imageImporter;
+  static Corrade::Containers::Pointer<Magnum::Trade::AbstractImporter>
+      sceneImporter;
 };
 
 } // namespace Tourmaline::Systems

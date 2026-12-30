@@ -10,6 +10,8 @@
 #define GUARD_TOURMALINE_INPUT_KEYBOARD_H
 
 #include "Magnum/Platform/GlfwApplication.h"
+
+#include "../../WindowsExporter.hpp"
 /**
  * @file
  * @brief Keyboard input related types
@@ -38,7 +40,7 @@ using KeyType = Magnum::Platform::GlfwApplication::Key;
 /**
  * @brief A class that stores the states of each key.
  */
-class Key {
+class TOURMALINE_EXPORT Key {
 public:
   /// See Tourmaline::Game::Input::KeyState
   KeyState state;

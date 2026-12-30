@@ -11,6 +11,8 @@
 #define GUARD_TOURMALINE_INPUT_POINTER_H
 
 #include "../../Containers/Hashmap.hpp"
+#include "../../WindowsExporter.hpp"
+
 #include "Magnum/Platform/GlfwApplication.h"
 /**
  * @file
@@ -41,7 +43,7 @@ enum class PointerButtonState {
  */
 using PointerButtonType = Magnum::Platform::GlfwApplication::Pointer;
 
-struct Pointer {
+struct TOURMALINE_EXPORT Pointer {
   Pointer() {
     if (!preparedButtonStates.Count()) {
       for (PointerButtonType x :

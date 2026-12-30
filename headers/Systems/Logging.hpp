@@ -17,6 +17,8 @@
 #include "Corrade/Utility/Format.h"
 #include "Corrade/Utility/FormatStl.h"
 
+#include "../WindowsExporter.hpp"
+
 #include <fstream>
 
 /**
@@ -28,7 +30,7 @@ namespace Tourmaline::Systems {
 /**
  * @brief Static class used for logging
  */
-class Logging {
+class TOURMALINE_EXPORT Logging {
 public:
   /**
    * @brief Log severity

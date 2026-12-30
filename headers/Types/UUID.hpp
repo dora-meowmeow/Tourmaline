@@ -13,6 +13,8 @@
 #include "Corrade/Containers/String.h"
 #include "TourmalineExternal/random/xoshiro.h"
 
+#include "../WindowsExporter.hpp"
+
 #include <cstdint>
 #include <functional>
 #include <string>
@@ -25,7 +27,7 @@ namespace Tourmaline::Type {
  * @brief A 128-bit UUID with hashing support.
  * @see https://www.rfc-editor.org/rfc/rfc9562.html#name-uuid-version-4
  */
-class UUID {
+class TOURMALINE_EXPORT UUID {
 public:
   [[nodiscard]]
   /**

@@ -15,7 +15,9 @@ include(FetchContent)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
+if(NOT WIN32)
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -fvisibility=hidden")
+endif()
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -33,6 +35,17 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   message(WARNING "Making a debug build do NOT ship!")
 else()
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2")
+endif()
+
+# Windows just sucks
+if(CMAKE_HOST_WIN32)
+  message(STATUS "Fetching GLFW 3.5.1...")
+  FetchContent_Declare(glfw3
+    GIT_REPOSITORY https://github.com/glfw/glfw.git
+    GIT_TAG 3.5.1
+    OVERRIDE_FIND_PACKAGE
+  )
+  FetchContent_MakeAvailable(glfw3)
 endif()
 
 # Original - https://github.com/novelrt/NovelRT/blob/c877c1e870d62df98935489e9682d93b009fb2fd/ThirdParty/CMakeLists.txt#L6
@@ -109,7 +122,6 @@ endif()
 
 # Actual linking
 target_link_libraries(Tourmaline PUBLIC
-    Corrade::Main
     Corrade::Containers
     Corrade::Utility
     Corrade::PluginManager
@@ -122,6 +134,9 @@ target_link_libraries(Tourmaline PUBLIC
     Magnum::MeshTools
     Magnum::Shaders
 )
+
+target_link_libraries(Tourmaline INTERFACE
+    $<$<STREQUAL:$<TARGET_PROPERTY:TYPE>,EXECUTABLE>:Corrade::Main>)
 
 # Fetching source and compiled directories
 FetchContent_GetProperties(Corrade SOURCE_DIR corrade_SOURCE_DIR)
@@ -144,11 +159,12 @@ target_include_directories(Tourmaline
 # Please do not strip these functions from the cmake file :)
 if(CMAKE_HOST_LINUX)
   add_custom_command(TARGET Tourmaline POST_BUILD
-    COMMAND printf "Dedicated to my beloved Sara, I love you. - Dora" >> $<TARGET_FILE:Tourmaline>
-)
+    COMMAND printf "Dedicated to my beloved Sara, I love you. - Dora" >> $<TARGET_FILE:Tourmaline>)
 elseif(CMAKE_HOST_WIN32)
   add_custom_command(TARGET Tourmaline POST_BUILD
-    COMMAND Add-Content -Path $<TARGET_FILE:Tourmaline> -Value "Dedicated to my beloved Sara, I love you. - Dora")
+    COMMAND echo "Dedicated to my beloved Sara, I love you. - Dora" >> $<TARGET_FILE:Tourmaline>)
+  #  add_custom_command(TARGET Tourmaline POST_BUILD
+  #    COMMAND Add-Content -Path $<TARGET_FILE:Tourmaline> -Value "Dedicated to my beloved Sara, I love you. - Dora")
 endif()
 
 # Tourmaline export
@@ -174,16 +190,19 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     DESTINATION /usr/share/pkgconfig
   )
 endif()
-configure_file(
+
+if(NOT CMAKE_HOST_WIN32)
+  configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/module/Tourmaline.pc.in
     ${CMAKE_CURRENT_BINARY_DIR}/Tourmaline.pc
     @ONLY
-)
+  )
 
-install(
+  install(
     FILES ${CMAKE_CURRENT_BINARY_DIR}/Tourmaline.pc
     DESTINATION /usr/share/pkgconfig
-)
+  )
+endif()
 
 # Install includes
 install(DIRECTORY headers/ DESTINATION include/Tourmaline)
@@ -195,7 +214,9 @@ if(TOURMALINE_WITH_TESTS)
     add_compile_definitions(TOURMALINE_WITH_BENCHMARKS)
   endif()
 
-  add_executable(TourmalineTest
+  # I HATE MICROSIFT CORPORATION SO MUCH
+  if(NOT CMAKE_HOST_WIN32)
+    add_executable(TourmalineTest
     "tests/Tests.cpp"
     "tests/Random.cpp"
     "tests/ECS_Benchmark.cpp"
@@ -206,14 +227,28 @@ if(TOURMALINE_WITH_TESTS)
     "tests/Hashlist.cpp"
     "tests/ChunkList.cpp"
     "tests/Matrix.cpp"
-  )
+    )
+  else()
+    # No Logging
+    add_executable(TourmalineTest
+    "tests/Tests.cpp"
+    "tests/Random.cpp"
+    "tests/ECS_Benchmark.cpp"
+    "tests/ECS.cpp"
+    "tests/Serialization.cpp"
+    "tests/BitArray.cpp"
+    "tests/Hashlist.cpp"
+    "tests/ChunkList.cpp"
+    "tests/Matrix.cpp"
+    )
+  endif()
 
   target_link_libraries(TourmalineTest
       Corrade::TestSuite
       Tourmaline
   )
 
-  if(TOURMALINE_TESTS_AUTORUN)
+  if(TOURMALINE_TESTS_AUTORUN AND NOT CMAKE_HOST_WIN32)
     add_custom_command(TARGET TourmalineTest POST_BUILD
       COMMAND ./bin/TourmalineTest --verbose
     )
