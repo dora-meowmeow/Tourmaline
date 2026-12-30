@@ -43,7 +43,7 @@ void Tests::ECS_WorldCreate() {
                decltype(testWorld.ComponentTuple)>::value;
 
   CORRADE_FAIL_IF(!hasSpeed, "Component Speed is missing!");
-  CORRADE_FAIL_IF(!hasEnemy, "Component Speed is missing!");
+  CORRADE_FAIL_IF(!hasEnemy, "Component isEnemy is missing!");
   CORRADE_FAIL_IF(!hasInherited, "Component isAlive is missing! This type "
                                  "should've been \"Inherited\" from a header.");
 }
