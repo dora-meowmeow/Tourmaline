@@ -20,6 +20,7 @@ Tourmaline is a C++23 game engine. It is a pet project of [cat@thenight.club](ht
 - [Lars "harmonyisdead"](https://github.com/larsl2005) for hosting the thenight.club services and renting the tourmalineengine.dev and tourmalineengine.com domains.
 - [Sara "Buren"](https://git.thenight.club/buren) for proofreading, generally helping with the upkeep of the project, and being my other half.
 - [Vladimír "Mosra" Vondruš](https://github.com/mosra) for their mentorship on my C++ knowledge/projects, and the people at the [magnum gitter channel](https://matrix.to/#/#mosra_magnum:gitter.im), for their continuous support and feedback on this project.
+- [.reicore](https://rei.thenight.club/) for proofreading.
 - [Kae "voxelfoxkae"](https://voxelfox.co.uk/) for their mentorship.
 
 # License
