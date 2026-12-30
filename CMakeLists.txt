@@ -55,18 +55,18 @@ endmacro()
 
 # Third Party Libraries
 external_dependency(Corrade
-  URL https://github.com/mosra/corrade/archive/783e4e4807536ec52c352986fc9317db986ace96.zip
-  URL_HASH SHA256=17f3b4a0e523ad34504e99df35c018c1498afd50c72f6ce7087fda9bcb408791
+  URL https://github.com/mosra/corrade/archive/cd91c200f830600354defef2267d4565bc7c9f54.zip
+  URL_HASH SHA256=b3b0621cce41d28f306220254b0bef389ee38876463684060ab5f4e76c79b003
 )
 
 external_dependency(Magnum
-  URL https://github.com/mosra/magnum/archive/a816a15a4a8dd227734b66a529a8ccd3c26b570f.zip
-  URL_HASH SHA256=3024b70f2bae833b90bc726a98652ac8d9da3cd66f58ce31865d26bda0d326ac
+  URL https://github.com/mosra/magnum/archive/580711251b15d203dbe2a01ba7e596516a3375f8.zip
+  URL_HASH SHA256=2233c1647a27a8f1a92cb848fb4dc01c471b737507d93c7c2be9d3ce331c201a
 )
 
 external_dependency(MagnumPlugins
-  URL https://github.com/mosra/magnum-plugins/archive/4f2158f203720abeea68f393e611d5274b1ad823.zip
-  URL_HASH SHA256=f677d074366ce9cfb3b29b23e58f24668fb811b35858d107d49b654cf5f5f4d9
+  URL https://github.com/mosra/magnum-plugins/archive/5e4f758804acbfb487cfa6232cbc6e9b047f81f4.zip
+  URL_HASH SHA256=422bef05d47ee20db523ce19cf2dfab59bfb371f6cde8107fac9180b921c34b6
 )
 
 foreach(dep
