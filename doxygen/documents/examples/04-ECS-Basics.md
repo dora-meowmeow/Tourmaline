@@ -1,4 +1,4 @@
-\page 04-ECS-Basics 04. ECS - Entities & Components
+\page 04-ECS-Basics 04. ECS Basics - Entities & Components
 
 \warning AS OF 2026-12-06 THIS EXAMPLE IS OBSOLETE AND WILL BE REWRITTEN!
 
@@ -221,7 +221,7 @@ int main() {
 
 # Enabling/disabling entities and components
 
-While currently not useful for this example, it is important to know for the ECS Advanced example how to enable and disable entities and components. For disabling entities we can use \ref Tourmaline::Systems::ECS::World::SetEntityEnable or alternatively you can set EntityId component's `.isEnabled` to `true` or `false`. For components you can just set `.isEnabled` to `true` or `false`.
+While currently not useful for this example, it is important to know for the ECS Advanced example how to enable and disable entities and components. For disabling entities we can use \ref Tourmaline::Systems::ECS::World::SetEntityEnable or alternatively you can set EntityId components `.isEnabled` to `true` or `false`. For components you can just set `.isEnabled` to `true` or `false`.
 
 ```c++
 #include <Tourmaline/Systems/ECS.hpp>
